@@ -1,148 +1,139 @@
-# AI-Powered RFP Management System
+# 📋 AI-Powered RFP Management System
 
-## Overview
-This is an AI-powered Request for Proposal (RFP) management system designed to streamline the procurement process. It allows users to create RFPs from natural language, manage vendors, send RFPs via email, and automatically parse and compare vendor proposals using AI.
+> Automate your procurement workflow — generate RFPs from plain English, send them to vendors, and let AI compare proposals for you.
 
-## Project Structure
-- **frontend/**: React + TypeScript + Vite application for the user interface.
-- **backend/**: NestJS application for the API, database interactions, email processing, and AI integration.
+![TypeScript](https://img.shields.io/badge/TypeScript-93.6%25-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![NestJS](https://img.shields.io/badge/Backend-NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
+![React](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=flat-square&logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white)
+![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)
 
-## Prerequisites
-- Node.js (v18 or later recommended)
-- MongoDB (running locally or via Atlas)
-- Google Gemini API Key (for AI features)
-- Gmail Account with App Password (for sending/receiving emails)
+---
 
-## Getting Started
+## 🚀 What This Does
+
+Traditional RFP (Request for Proposal) processes are slow, manual, and error-prone. This system replaces that workflow with an AI-powered pipeline:
+
+1. **Describe your need** in plain English → AI generates a structured RFP
+2. **Select vendors** from your list → System sends RFPs via email automatically
+3. **Vendors reply** to the email → System parses their proposals with AI
+4. **Compare proposals** side-by-side with AI scoring on price, timeline, and fit
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🗣️ **Natural Language Input** | "I need 20 laptops for engineering, budget 50k" → structured RFP |
+| 📧 **Email Automation** | Send RFPs and receive proposals via Gmail integration |
+| 🤖 **AI Proposal Parsing** | Automatically extracts price, timeline, and terms from vendor emails |
+| ⚖️ **AI Comparison** | Side-by-side scoring and recommendation across all proposals |
+| 🏢 **Vendor Management** | Full CRUD for your vendor database |
+| 📖 **Swagger Docs** | All API endpoints documented and testable at `/api` |
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 19, TypeScript, Vite, TailwindCSS
+- **Backend**: NestJS, Express, TypeScript
+- **Database**: MongoDB + Mongoose
+- **AI**: Google Gemini (`@google/generative-ai`)
+- **Email**: Nodemailer (SMTP) + imap-simple (IMAP) for Gmail
+- **API Docs**: Swagger / OpenAPI
+
+---
+
+## ⚡ Quick Start
+
+### Prerequisites
+
+- Node.js v18+
+- MongoDB (local or [Atlas](https://cloud.mongodb.com/))
+- [Google AI Studio](https://aistudio.google.com/) API key
+- Gmail account with App Password enabled
 
 ### Backend Setup
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Configure environment variables:
-   - Copy `.env.example` to `.env`
-   - Fill in your MongoDB URI, AI API Key, and Email credentials.
-4. Start the server:
-   ```bash
-   npm run start:dev
-   ```
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # Fill in MongoDB URI, Gemini API key, Gmail credentials
+npm run start:dev
+```
 
 ### Frontend Setup
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Configure environment variables:
-   - Copy `.env.example` to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - Update `VITE_API_URL` if your backend is not running on `http://localhost:3000`.
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
 
-### Seed Data
-The application starts with an empty database. There are no seed scripts required.
--   **Vendors**: You can add vendors manually via the "Vendors" tab in the frontend.
--   **RFPs**: Create your first RFP using the AI assistant on the home page.
+```bash
+cd frontend
+npm install
+cp .env.example .env   # Set VITE_API_URL=http://localhost:3000 if needed
+npm run dev
+```
 
-## Features
-- **Natural Language RFP Creation**: Describe your needs in plain English, and the system generates a structured RFP.
-- **Vendor Management**: Add and manage vendor details.
-- **Email Integration**: Send RFPs to vendors and automatically receive/parse their proposals.
-- **AI Comparison**: Automatically compare proposals based on price, timeline, and other criteria.
+Backend API: **http://localhost:3000**  
+Frontend: **http://localhost:5173**  
+Swagger Docs: **http://localhost:3000/api**
 
-## Tech Stack
-- **Frontend**: React 19, TypeScript, Vite, TailwindCSS, Lucide React
-- **Backend**: NestJS, Express, Mongoose
-- **Database**: MongoDB
-- **AI Provider**: Google Gemini (via `@google/generative-ai`)
-- **Email Service**: Nodemailer (SMTP) & imap-simple (IMAP) for Gmail integration
+---
 
-## API Documentation
+## 🏗️ Project Structure
 
-The backend API is fully documented using **Swagger**, which allows you to explore all endpoints and test them interactively.
--   **Swagger UI**: `http://localhost:3000/api` (when backend is running)
+```
+AI-Powered-RFP-Management-System/
+├── frontend/               # React + TypeScript + Vite UI
+│   └── src/
+├── backend/                # NestJS API
+│   ├── src/
+│   │   ├── rfps/           # RFP module (create, send, manage)
+│   │   ├── vendors/        # Vendor CRUD module
+│   │   ├── proposals/      # Proposal parsing & comparison
+│   │   └── ai/             # Gemini integration service
+│   └── .env.example
+└── AI-Powered RFP Management System.pdf   # System design document
+```
+
+---
+
+## 📡 API Overview
 
 ### RFPs
-### RFPs
-- **POST /rfps**: Create a new RFP from natural language
-  - **Body**:
-    ```json
-    { "request": "I need 20 laptops for engineering team, budget 50k" }
-    ```
-  - **Success Response**:
-    ```json
-    {
-      "_id": "65fab...",
-      "title": "Laptops for Engineering",
-      "status": "Draft",
-      "structuredData": { "budget": "50k", "items": [...] }
-    }
-    ```
-  - **Error Response**:
-    ```json
-    { "statusCode": 400, "message": "Request cannot be empty" }
-    ```
-- **GET /rfps**: Get all RFPs
-- **GET /rfps/:id**: Get a specific RFP details
-- **POST /rfps/:id/send**: Send RFP to selected vendors
-  - **Body**:
-    ```json
-    { "vendorIds": ["65fab...", "65fac..."] }
-    ```
-  - **Success Response**:
-    ```json
-    { "success": true, "message": "RFP sent to 2 vendors" }
-    ```
-  - **Error Response**:
-    ```json
-    { "statusCode": 404, "message": "RFP not found" }
-    ```
-
-### Vendors
-- `POST /vendors`: Create a new vendor
-- `GET /vendors`: Get all vendors
-- `GET /vendors/:id`: Get vendor details
-- `PATCH /vendors/:id`: Update vendor details
-- `DELETE /vendors/:id`: Delete a vendor
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/rfps` | Create RFP from natural language |
+| `GET` | `/rfps` | List all RFPs |
+| `GET` | `/rfps/:id` | Get single RFP |
+| `POST` | `/rfps/:id/send` | Send RFP to vendors |
 
 ### Proposals
-- `GET /proposals`: Get all proposals
-- `GET /proposals/rfp/:rfpId`: Get proposals for a specific RFP
-- `POST /proposals/check-emails`: Trigger manual check for vendor email responses
-- `GET /proposals/compare/:rfpId`: Run AI comparison for proposals
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/proposals/rfp/:rfpId` | Get all proposals for an RFP |
+| `POST` | `/proposals/check-emails` | Trigger email inbox check |
+| `GET` | `/proposals/compare/:rfpId` | Run AI comparison |
 
-## Decisions & Assumptions
-- **Single User System**: As per the requirements, no authentication or multi-tenant support is implemented. The app is designed for a single procurement manager.
-- **Email Integration**: The system uses a real Gmail account for sending and receiving emails. It assumes vendors will reply to the emails sent by the system.
-- **AI Parsing**: We assume vendor responses will be in English and contain relevant pricing and timeline information that the LLM can extract.
-- **Data Persistence**: MongoDB is used for its flexibility with unstructured data, which fits well with the AI-generated JSON structures.
+**Example — Create RFP:**
+```bash
+POST /rfps
+{ "request": "I need 20 laptops for engineering team, budget 50k" }
+```
 
-## AI Tools Usage
-- **Development Assistant**: Used an AI coding assistant to scaffold the project structure, generate boilerplate code for NestJS modules and React components.
-- **Debugging**: AI helped in resolving TypeScript errors and configuring the email service correctly.
-- **Design**: The frontend UI components and Tailwind styling were generated with AI assistance to ensure a modern and clean aesthetic.
-- **Logic**: AI suggested the logic for parsing emails and structuring the prompts for the Gemini API.
+---
 
-### Notable Prompts
--   *"Extract structured data from the following RFP request. Return ONLY a JSON object with fields: items, budget, deadline."* - Used in `AiService` to parse natural language.
--   *"Compare the following proposals for the given RFP. Return a JSON object with summary, recommendation, and scores."* - Used for the comparison feature.
+## 🧩 Key Technical Decisions
 
-### Learnings
--   **Structured Output**: Asking LLMs for "ONLY JSON" is crucial for reliable parsing, but a fallback cleanup step (removing markdown code blocks) is always necessary.
--   **Context Window**: Providing clear, concise context in the prompt improves accuracy significantly compared to vague instructions.
+- **MongoDB** chosen for flexibility with AI-generated, semi-structured JSON data
+- **Structured output prompting** — LLM prompted for "ONLY JSON" with fallback markdown-stripping for reliability
+- **Email IMAP polling** — system checks inbox for vendor replies and auto-parses them
+- **NestJS modules** keep RFP, Vendor, Proposal, and AI logic cleanly separated
 
-## License
-MIT
+---
+
+## 📄 License
+
+MIT — feel free to use, fork, and build on this.
+
+---
+
+> Built by [Mohit Bansal](https://github.com/MohitBansal321) · [LinkedIn](https://linkedin.com/in/mohitbansalhmh) · [askaide.in](https://askaide.in)
